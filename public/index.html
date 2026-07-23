@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>FAKENO PANEL</title>
+
+<style>
+
+body {
+margin:0;
+background:#0b0b0b;
+font-family:Arial;
+color:white;
+}
+
+.logo {
+position:absolute;
+top:20px;
+left:20px;
+
+font-size:30px;
+font-weight:bold;
+color:#00ffe1;
+
+text-shadow:
+0 0 5px #00ffe1,
+0 0 10px #00ffe1,
+0 0 20px #00ffe1,
+2px 2px #000;
+}
+
+
+.container {
+
+width:350px;
+margin:120px auto;
+
+background:#111;
+
+padding:20px;
+
+border-radius:10px;
+
+box-shadow:0 0 20px #00ffe1;
+
+}
+
+
+
+input,select {
+
+width:100%;
+
+padding:10px;
+
+margin-top:10px;
+
+background:#0b0b0b;
+
+border:1px solid #00ffe1;
+
+color:#00ffe1;
+
+border-radius:5px;
+
+}
+
+
+
+button {
+
+width:100%;
+
+padding:12px;
+
+margin-top:15px;
+
+background:#00ffe1;
+
+border:none;
+
+font-weight:bold;
+
+cursor:pointer;
+
+}
+
+
+
+#sonuc {
+
+margin-top:20px;
+
+color:#00ff88;
+
+font-weight:bold;
+
+text-align:center;
+
+}
+
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<div class="logo">
+FAKENO
+</div>
+
+
+<div class="container">
+
+
+<h3>İhbar Paneli</h3>
+
+
+<input id="isim" placeholder="İsim Soyisim">
+
+
+<input id="adres" placeholder="Adres">
+
+
+<select id="konu">
+
+<option>⚠️ Tehdit</option>
+<option>👊 Kavga</option>
+<option>🕵️ Şüpheli</option>
+<option>🔫 Silah</option>
+<option>🚗 Hırsızlık</option>
+<option>🔥 Yangın</option>
+<option>💊 Uyuşturucu</option>
+<option>🚨 Acil Durum</option>
+<option>📢 Gürültü</option>
+<option>🏃 Kaçan Şahıs</option>
+
+</select>
+
+
+<button onclick="gonder()">
+GÖNDER
+</button>
+
+
+<div id="sonuc"></div>
+
+
+</div>
+
+
+<script>
+
+
+const webhook = "https://discord.com/api/webhooks/1529858253628903464/9GqRgask-ec7BYY5K63hfM09Kk9SQeIrEeENSU8DK_7gREVpMFg9JEJq3n1F10nZajrV";
+
+
+
+function gonder(){
+
+
+let isim =
+document.getElementById("isim").value;
+
+
+let adres =
+document.getElementById("adres").value;
+
+
+let konu =
+document.getElementById("konu").value;
+
+
+
+if(isim=="" || adres==""){
+
+alert("İsim ve adres gir!");
+
+return;
+
+}
+
+
+
+let saat =
+new Date().toLocaleString("tr-TR");
+
+
+
+fetch(webhook,{
+
+method:"POST",
+
+headers:{
+"Content-Type":"application/json"
+},
+
+body:JSON.stringify({
+
+embeds:[{
+
+title:"🚨 Yeni İhbar",
+
+color:65280,
+
+fields:[
+
+{
+name:"👤 İsim Soyisim",
+value:isim
+},
+
+{
+name:"📍 Adres",
+value:adres
+},
+
+{
+name:"🚨 Konu",
+value:konu
+},
+
+{
+name:"🕒 Saat",
+value:saat
+}
+
+]
+
+}]
+
+})
+
+});
+
+
+
+document.getElementById("sonuc").innerText =
+"Adrese en yakın karakola bildirildi";
+
+
+
+document.getElementById("isim").value="";
+
+document.getElementById("adres").value="";
+
+
+}
+
+
+
+</script>
+
+
+</body>
+</html>

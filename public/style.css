@@ -1,0 +1,102 @@
+body {
+  margin: 0;
+  background: radial-gradient(circle, #0a0a0a, #000);
+  font-family: Arial;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+/* 3D LOGO */
+.logo {
+  position: absolute;
+  top: 20px;
+  left: 25px;
+
+  font-size: 32px;
+  font-weight: bold;
+
+  color: #00ffe1;
+
+  text-shadow:
+    1px 1px 0 #000,
+    2px 2px 0 #000,
+    3px 3px 0 #000,
+    0 0 10px #00ffe1,
+    0 0 20px #00ffe1,
+    0 0 40px #00ffe1;
+
+  letter-spacing: 3px;
+}
+
+/* PANEL */
+.container {
+  width: 360px;
+  padding: 25px;
+  border-radius: 20px;
+
+  background: rgba(0,0,0,0.6);
+  backdrop-filter: blur(12px);
+
+  border: 1px solid #00ffe1;
+
+  box-shadow: 0 0 25px #00ffe1;
+}
+
+/* BAŞLIK */
+h2 {
+  color: white;
+}
+
+/* INPUT */
+input, select {
+  width: 100%;
+  padding: 13px;
+  margin-bottom: 12px;
+
+  border-radius: 10px;
+  border: none;
+  outline: none;
+
+  background: #111;
+  color: white;
+
+  box-sizing: border-box;
+}
+
+/* SELECT ÖZEL */
+select {
+  border: 1px solid #00ffe1;
+  color: #00ffe1;
+  cursor: pointer;
+}
+
+/* BUTTON */
+button {
+  width: 100%;
+  padding: 13px;
+
+  border-radius: 10px;
+  border: none;
+
+  background: linear-gradient(45deg, #00ffe1, #00c7b2);
+  color: black;
+  font-weight: bold;
+
+  cursor: pointer;
+  transition: 0.3s;
+
+  box-shadow: 0 0 15px #00ffe1;
+}
+
+button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 30px #00ffe1;
+}
+
+/* STATUS */
+#durum {
+  margin-top: 10px;
+  color: #00ff88;
+}
