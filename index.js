@@ -1,5 +1,6 @@
 const express = require("express");
 const axios = require("axios");
+
 const app = express();
 
 app.use(express.json());
@@ -19,9 +20,20 @@ app.post("/ihbar", async (req, res) => {
           title: "🚨 YENİ İHBAR",
           color: 0x00ffe1,
           fields: [
-            { name: "👤 KİŞİ", value: `\`\`\`${ad}\`\`\``, inline: true },
-            { name: "📍 ADRES", value: `\`\`\`${adres}\`\`\``, inline: true },
-            { name: "📌 KONU", value: `\`\`\`${konu}\`\`\`` }
+            {
+              name: "👤 KİŞİ",
+              value: `\`\`\`${ad || "Belirtilmedi"}\`\`\``,
+              inline: true
+            },
+            {
+              name: "📍 ADRES",
+              value: `\`\`\`${adres || "Belirtilmedi"}\`\`\``,
+              inline: true
+            },
+            {
+              name: "📌 KONU",
+              value: `\`\`\`${konu || "Belirtilmedi"}\`\`\``
+            }
           ],
           footer: {
             text: "ULTRA PANEL"
@@ -34,11 +46,13 @@ app.post("/ihbar", async (req, res) => {
     res.json({ ok: true });
 
   } catch (err) {
-    console.log(err);
-    res.json({ ok: false });
+    console.log("Webhook Hatası:", err.message);
+    res.status(500).json({ ok: false });
   }
 });
 
-app.listen(3000, () => {
-  console.log("🚀 http://localhost:3000");
+const PORT = process.env.PORT || 3000;
+
+app.listen(PORT, () => {
+  console.log(`🚀 Server ${PORT} portunda çalışıyor`);
 });
