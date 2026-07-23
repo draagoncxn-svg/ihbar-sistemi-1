@@ -1,14 +1,12 @@
 {
   "name": "ihbar-sistemi",
   "version": "1.0.0",
-  "description": "ihbar sistemi uygulaması",
-  "main": "server.js",
+  "description": "ihbar sistemi",
+  "main": "index.js",
   "scripts": {
-    "start": "node server.js"
+    "start": "node index.js"
   },
   "author": "",
   "license": "ISC",
-  "dependencies": {
-    "express": "^5.2.1"
-  }
+  "dependencies": {}
 }
