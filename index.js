@@ -6,8 +6,7 @@ const app = express();
 app.use(express.json());
 app.use(express.static("public"));
 
-const WEBHOOK = "https://discord.com/api/webhooks/1529858253628903464/9GqRgask-ec7BYY5K63hfM09Kk9SQeIrEeENSU8DK_7gREVpMFg9JEJq3n1F10nZajrV";
-
+const WEBHOOK = "https://discord.com/api/webhooks/1530169137219768490/iaG4bMvBaaw2b3LyO9KOdfVmdSIa3yh3aqT3ECvCVbZRRCfSNO0WHqwObyqKHNph2pb_"
 app.post("/ihbar", async (req, res) => {
   const { ad, adres, konu } = req.body;
 
